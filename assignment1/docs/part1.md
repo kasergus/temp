@@ -111,4 +111,4 @@ print(mas)
 
 ![activityDiagram](../diagrams/activityDiagram.svg)
 
-I tried to provide the most understandable and easy example. As you can see, `Is j element < n element?` action has the same action of both of branches, and other actions, such as `Is j/n element last` in `no` branches call actions that was already executed before, because it is iteration. This was example of showing cycles using that diagram.
+I tried to provide the most understandable and easy example. As you can see, `Is j element < n element?` action has the same action for both of branches, and other actions, such as `Is j/n element last` in `no` branches call actions that was already executed before, because it is iteration. This was example of showing cycles using that diagram.
