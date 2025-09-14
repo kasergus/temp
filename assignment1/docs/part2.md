@@ -4,18 +4,35 @@
 
 * **Actors** - member, librarian and system
 * **Use cases** - browse books, borrow book, return book, manage catalog and pay fines / membership fees
+* **Entities** - Member, Book, Librarian, System, PaymentService, Membership
 
-*Member* is actor because it is a client of our library, which has access to appropriate functionality. *Librarian* is actor because we need personal for adding, updating and removing books from catalog (librarians also need access to some functionality). *System* in that case is also actor, because it needs to verify book availability and create loan record when member borrows a book, also system needs to check for overdue fines and update availability when member returns a book.
-
-P.S. Every use case was clearly declared in assignment's [System Use Cases](https://gitlab.lnu.se/jomaah/1dv607-assignments/-/blob/main/HT2025/library_lounge.md#system-use-cases) section.
 
 ## UML models
 
+### Use case diagram
+
+![use case diagram](../diagrams/useCasePart2.svg)
+
+#### Actors
+
+* **Member** - A client of our library, which must be able to browse books, borrow book, return book and pay fines / membership fees
+
+* **Librarian** - A personal for adding, updating and removing books from the catalog
+
+* **System** - An actor, because it needs to verify book availability and create loan record when member borrows a book, also system needs to check for overdue fines and update availability when member returns a book
+
+#### Use cases
+
+Every use case was clearly declared in assignment's [System Use Cases](https://gitlab.lnu.se/jomaah/1dv607-assignments/-/blob/main/HT2025/library_lounge.md#system-use-cases) section.
+
+
+### Class diagram
+
 ![class diagram](../diagrams/classPart2.svg)
 
-### Entities
+#### Entities
 
-* **Member** - client of library, it can pay and return a book. Member can not borrow the book, because it don't have access to books, which it didn't borrow (instead system can provide functionality for member to borrow a book)
+* **Member** - client of library, it can pay and return a book. Member can not borrow the book, because it don't have access to books, which it didn't borrow (instead system can provide functionality for member to borrow a book, so member as access to borrow book functionality)
 
 * **Book** - book has only availability attribute (it don't have title, cost, article, author, creation date, etc - because it is unnecessary information in the context of this assignment)
 
@@ -27,7 +44,7 @@ P.S. Every use case was clearly declared in assignment's [System Use Cases](http
 
 * **Membership** - payment plan for members. It has a cost attribute, which members will pay monthly
 
-### Relations
+#### Relations
 
 * **Member - Membership** - if member wants to create a payment plan, it can have a membership. There is situations when member want to pay once, without payment plans, that is why member can have zero membership (as well as membership can have zero members)
 
@@ -46,3 +63,10 @@ P.S. Every use case was clearly declared in assignment's [System Use Cases](http
 * **PaymentService -> Member** - member needs a payment service in order to pay the membership fees or fines
 
 P.S. Derivations are not relationships, so there is no limits like `0..*` or `0..1`, because system doesn't "owns" any books, as well as member doesn't "owns" payment service.
+
+
+### Sequence diagram
+
+![sequence diagram](../diagrams/useCasePart2.svg)
+
+This diagram shows how member borrows a book. It has 2 cases: when book is available (`isAvailable == true`) and when book is unavailable (`isAvailable == false`). Both cases are almost same, but in `isAvailable == true` system creates a loan record. We can notice that when member uses `borrowBook()` method - it calls the system instead of itself, because member need to have access for borrowing book functionality, but it must not have access to books, which it didn't borrow (instead the system has access to all books).
